@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agents in Translation</title>
+
+  <!-- Reveal.js core -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+
+  <!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css">
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Chart.js for data visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <section id="title" class="section-divider" data-state="is-section-divider">
+        <h1>AI Agents in Translation</h1>
+        <p>Leveraging AI for Better Outcomes</p>
+      </section>
+
+      <section id="slide-1">
+        <h2>The Era of AI Agents</h2>
+        <div class="content">
+          <p class="text-2xl text-center" style="margin-bottom: 40px; font-weight: 300;">We've moved beyond simple chatbots. AI is now <strong>taking action</strong>.</p>
+
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px;">
+            <div style="background: #fff; padding: 30px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center;">
+              <i class="fa-solid fa-gears" style="font-size: 3em; color: var(--primary-color); margin-bottom: 20px;"></i>
+              <h3 style="font-size: 20pt; margin-bottom: 15px;">Deep Automation</h3>
+              <p class="text-lg" style="color: var(--muted-color);">Predominantly driving software development today, achieving unprecedented results by chaining complex tasks.</p>
+            </div>
+
+            <div style="background: #fff; padding: 30px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center;">
+              <i class="fa-solid fa-plane-departure" style="font-size: 3em; color: var(--secondary-color); margin-bottom: 20px;"></i>
+              <h3 style="font-size: 20pt; margin-bottom: 15px;">Autonomous Action</h3>
+              <p class="text-lg" style="color: var(--muted-color);">They don't just write text; they act. They navigate websites, use tools, and can autonomously book your flight tickets.</p>
+            </div>
+
+            <div style="background: #fff; padding: 30px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center;">
+              <i class="fa-solid fa-language" style="font-size: 3em; color: var(--text-color); margin-bottom: 20px;"></i>
+              <h3 style="font-size: 20pt; margin-bottom: 15px;">The Translation Leap</h3>
+              <p class="text-lg" style="color: var(--muted-color);">If agents are completely reshaping other industries, they hold immense, untapped potential for nuanced literary translation.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="slide-2">
+        <h2>What Problems to Solve?</h2>
+        <div class="content">
+          <p class="text-lg">AI translations today face these major issues:</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 14pt;">
+            <div>
+              <ul>
+                <li><strong>Cultural Gaps:</strong> Flattening culturally rich words. Translating "Bolo zubaan keshri" literally loses its spirit entirely.</li>
+                <li><strong>Register Mixing:</strong> Combining Sadhu and Chalit awkwardly.</li>
+                <li><strong>Pronoun Errors:</strong> Failing to navigate <em>আপনি / তুমি / তুই</em>.</li>
+                <li><strong>Literal Idioms:</strong> Missing local slangs.</li>
+              </ul>
+            </div>
+            <div>
+              <ul>
+                <li><strong>Loss of Voice:</strong> Making poetic text lifeless. Missing emphasis.</li>
+                <li><strong>Contextual Blunders:</strong> E.g., translating "baby" as <em>"খুকি"</em> (literal child).</li>
+                <li><strong>Rhythm Failure:</strong> Ignoring sensory words like <em>"প্যানপ্যানানি"</em>.</li>
+                <li><strong>Grammar Issues:</strong> Misapplying rules with uncountables.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="slide-3">
+        <h2>Dual Persona of a Translator</h2>
+        <div class="content" style="align-items: center; justify-content: center;">
+          <blockquote style="font-size: 28pt; line-height: 1.4; max-width: 800px; text-align: center;">
+            A translator has to maintain the narrative and tone of the author while maintaining the culture of the reader.
+          </blockquote>
+        </div>
+      </section>
+
+      <section>
+        <section id="slide-4-1" class="section-divider" data-state="is-section-divider">
+          <h1>How Can AI Help Us?</h1>
+          <p>First, we must understand how AI works.</p>
+        </section>
+
+        <section id="slide-4-2" style="display: flex; flex-direction: column; height: 100%;">
+          <h2>How AI Works: LLMs</h2>
+          <div style="flex: 1; display: grid; grid-template-rows: 1fr 2fr; gap: 20px; min-height: 0; min-width: 0;">
+            <div style="display: flex; flex-direction: column; justify-content: center; background: #fff; padding: 15px 20px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center;">
+              <p class="text-2xl">LLMs are essentially machines designed to predict and generate the <strong>next token</strong> (word).</p>
+              <p class="text-xl" style="color: var(--muted-color); font-style: italic; margin-top: 10px;">"সব খেলার সেরা বাঙালীর তুমি..."</p>
+            </div>
+            <div style="position: relative; min-height: 0; min-width: 0;">
+              <canvas data-chart="bar">
+              <!--
+              {
+                "data": {
+                  "labels": ["ফুটবল", "ক্রিকেট", "হকি", "কবাডি", "দারিয়াবান্দা"],
+                  "datasets": [{
+                    "label": "Probability (%)",
+                    "data": [72, 14, 8, 4, 2],
+                    "backgroundColor": ["#2196F3", "#ff9800", "#4caf50", "#e91e63", "#9c27b0"]
+                  }]
+                },
+                "options": {
+                  "maintainAspectRatio": false,
+                  "plugins": {
+                    "legend": { "display": false }
+                  },
+                  "scales": {
+                    "x": {
+                      "ticks": { "font": { "size": 20 } }
+                    },
+                    "y": {
+                      "title": { "display": true, "text": "Probability (%)", "font": { "size": 22 } },
+                      "ticks": { "font": { "size": 20 } },
+                      "max": 100
+                    }
+                  }
+                }
+              }
+              -->
+              </canvas>
+            </div>
+          </div>
+        </section>
+
+        <section id="slide-4-3">
+          <h2>The "Giant Head" Metaphor</h2>
+          <div class="content">
+            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 30px; align-items: center; height: 100%;">
+              <div style="text-align: center; color: var(--primary-color); background: #fff; padding: 40px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                <img src="assets/head.png" alt="Giant Head metaphor" style="width: 100%; max-height: 250px; object-fit: contain; display: block; margin: 0 auto;">
+                <!-- <p class="text-xl" style="margin-top: 20px; font-weight: bold; font-size: 18pt;">Text In, Text Out</p> -->
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div style="background: #fff; padding: 25px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-left: 4px solid var(--secondary-color);">
+                  <i class="fa-solid fa-eye-slash text-2xl" style="color: var(--secondary-color); margin-bottom: 10px;"></i>
+                  <p class="text-lg"><strong>No Limbs:</strong> Fundamentally, Language Models cannot "see" or "do" things physically.</p>
+                </div>
+                <div style="background: #fff; padding: 25px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-left: 4px solid var(--primary-color);">
+                  <i class="fa-solid fa-ear-listen text-2xl" style="color: var(--primary-color); margin-bottom: 10px;"></i>
+                  <p class="text-lg"><strong>Ear & Mouth Only:</strong> They receive text, and they output text. That's their only interface.</p>
+                </div>
+                <div style="background: rgba(224, 122, 95, 0.1); padding: 25px; border-radius: var(--box-radius); border-left: 4px solid var(--text-color); grid-column: 1 / -1;">
+                  <i class="fa-solid fa-circle-question text-2xl" style="color: var(--text-color); margin-bottom: 10px;"></i>
+                  <p class="text-xl">If it can only listen and talk... <em>how does it control software or book flights?</em></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="slide-4-4">
+          <h2>Structured Outputs</h2>
+          <div class="content">
+            <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 30px; height: 100%;">
+              <div style="display: flex; flex-direction: column; justify-content: center; gap: 20px;">
+                <div style="background: #fff; padding: 20px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-left: 4px solid var(--primary-color);">
+                  <p class="text-lg">We teach the LLM to format its text in predictable, <strong>structured</strong> ways (like JSON).</p>
+                </div>
+                <div style="background: #fff; padding: 20px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-left: 4px solid var(--secondary-color);">
+                  <p class="text-lg">Software parses this structured text into actionable commands.</p>
+                </div>
+                <div style="background: #fff; padding: 20px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-left: 4px solid var(--text-color);">
+                  <p class="text-lg">This is how raw text from an LLM becomes instructions understood by software.</p>
+                </div>
+              </div>
+              <div style="background: #2C2C2C; color: #F4F1DE; padding: 30px; border-radius: var(--box-radius); font-family: monospace; display: flex; flex-direction: column; justify-content: center;">
+                <p style="color: var(--muted-color); margin-bottom: 15px;">// Instead of plain text: "scroll down"</p>
+                <p style="color: var(--primary-color); font-weight: bold; margin-bottom: 20px;">// It outputs predictable JSON:</p>
+                <div style="font-size: 20pt; line-height: 1.5;">
+                  <span style="color: #e6db74;">{</span><br>
+                  &nbsp;&nbsp;<span style="color: #f92672;">"action"</span>: <span style="color: #a6e22e;">"scroll"</span>,<br>
+                  &nbsp;&nbsp;<span style="color: #f92672;">"direction"</span>: <span style="color: #a6e22e;">"down"</span><br>
+                  <span style="color: #e6db74;">}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="slide-4-5" style="display: flex; flex-direction: column; height: 100%;">
+          <h2>Constraining Output</h2>
+          <div style="flex: 1; display: grid; grid-template-rows: 1fr 2fr; gap: 20px; min-height: 0; min-width: 0;">
+            <div style="display: flex; flex-direction: column; justify-content: center; background: #fff; padding: 15px 20px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center;">
+              <p class="text-2xl">We <strong>suppress probabilities</strong> of invalid tokens at generation time to enforce structure reliably.</p>
+              <p class="text-xl" style="color: var(--muted-color); font-family: monospace; margin-top: 10px;">{"action": "___</p>
+            </div>
+            <div style="position: relative; min-height: 0; min-width: 0;">
+              <canvas data-chart="bar">
+              <!--
+              {
+                "data": {
+                  "labels": ["scroll", "click", "I", "Hello", "Sorry"],
+                  "datasets": [{
+                    "label": "Probability (%)",
+                    "data": [90, 10, 0, 0, 0],
+                    "backgroundColor": ["#2196F3", "#2196F3", "#e91e63", "#e91e63", "#e91e63"]
+                  }]
+                },
+                "options": {
+                  "maintainAspectRatio": false,
+                  "plugins": {
+                    "legend": { "display": false }
+                  },
+                  "scales": {
+                    "x": {
+                      "ticks": { "font": { "size": 20 } }
+                    },
+                    "y": {
+                      "title": { "display": true, "text": "Constrained Probability (%)", "font": { "size": 22 } },
+                      "ticks": { "font": { "size": 20 } },
+                      "max": 100
+                    }
+                  }
+                }
+              }
+              -->
+              </canvas>
+            </div>
+          </div>
+        </section>
+
+        <section id="slide-4-6">
+          <h2>The Tool Call Cycle</h2>
+          <div class="content" style="display: flex; align-items: center; justify-content: center; height: 100%; overflow: hidden;">
+            <img src="assets/tool_calling_loop.png" alt="Tool Calling Loop" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+          </div>
+        </section>
+
+        <section id="slide-4-7">
+          <h2>The "Harness"</h2>
+          <div class="content">
+            <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; height: 100%;">
+              <div>
+                <p class="text-xl" style="margin-bottom: 25px;">When we combine all these components, we build an <strong>Agent</strong>.</p>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; text-align: center;">
+                  <div style="padding: 20px; border: 1px solid var(--line-color); border-radius: var(--box-radius); background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
+                    <i class="fa-solid fa-eye text-3xl" style="color: var(--primary-color);"></i>
+                    <p style="margin-top: 10px;">Vision</p>
+                  </div>
+                  <div style="padding: 20px; border: 1px solid var(--line-color); border-radius: var(--box-radius); background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
+                    <i class="fa-solid fa-wrench text-3xl" style="color: var(--secondary-color);"></i>
+                    <p style="margin-top: 10px;">Tools</p>
+                  </div>
+                  <div style="padding: 20px; border: 1px solid var(--line-color); border-radius: var(--box-radius); background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
+                    <i class="fa-solid fa-bolt text-3xl" style="color: var(--primary-color);"></i>
+                    <p style="margin-top: 10px;">Skills</p>
+                  </div>
+                  <div style="padding: 20px; border: 1px solid var(--line-color); border-radius: var(--box-radius); background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
+                    <i class="fa-solid fa-link text-3xl" style="color: var(--secondary-color);"></i>
+                    <p style="margin-top: 10px;">Hooks</p>
+                  </div>
+                </div>
+                <p class="text-center text-xl font-bold" style="margin-top: 30px; color: var(--primary-color); background: rgba(33, 150, 243, 0.05); padding: 15px; border-radius: var(--box-radius);">LLM + Vision + Tools + Skills + Hooks = Agent / Harness</p>
+              </div>
+              <div style="text-align: center; height: 100%; display: flex; align-items: center; justify-content: center;">
+                <img src="assets/harness.png" alt="Agent Harness Diagram" style="width: 100%; max-height: 450px; object-fit: contain; border-radius: var(--box-radius); box-shadow: 0 8px 25px rgba(0,0,0,0.08);">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="slide-4-7b">
+          <h2>Refining the Harness</h2>
+          <div class="content">
+            <p class="text-xl" style="text-align: center; margin-bottom: 30px; color: var(--muted-color);">The harness isn't built once — it <em>grows</em> with you through a continuous loop.</p>
+
+            <div style="display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 0; align-items: center;">
+
+              <div style="background: #fff; padding: 25px 15px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.06); text-align: center; border-top: 4px solid var(--primary-color);">
+                <i class="fa-solid fa-seedling" style="font-size: 2.2em; color: var(--primary-color); margin-bottom: 12px;"></i>
+                <p style="font-size: 11pt; font-weight: bold; color: var(--muted-color); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;">Step 1</p>
+                <p class="text-lg" style="font-weight: bold; margin-bottom: 8px;">Start Fresh</p>
+                <p style="font-size: 13pt; color: var(--muted-color);">An empty project. No rules, no memory — a blank slate.</p>
+              </div>
+
+              <div style="padding: 0 10px; text-align: center;">
+                <i class="fa-solid fa-arrow-right" style="font-size: 20pt; color: var(--line-color);"></i>
+              </div>
+
+              <div style="background: #fff; padding: 25px 15px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.06); text-align: center; border-top: 4px solid var(--secondary-color);">
+                <i class="fa-solid fa-wand-magic-sparkles" style="font-size: 2.2em; color: var(--secondary-color); margin-bottom: 12px;"></i>
+                <p style="font-size: 11pt; font-weight: bold; color: var(--muted-color); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;">Step 2</p>
+                <p class="text-lg" style="font-weight: bold; margin-bottom: 8px;">Create &amp; Ask</p>
+                <p style="font-size: 13pt; color: var(--muted-color);">Prompt AI to write or translate. Let it do the heavy lifting.</p>
+              </div>
+
+              <div style="padding: 0 10px; text-align: center;">
+                <i class="fa-solid fa-arrow-right" style="font-size: 20pt; color: var(--line-color);"></i>
+              </div>
+
+              <div style="background: #fff; padding: 25px 15px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.06); text-align: center; border-top: 4px solid var(--primary-color);">
+                <i class="fa-solid fa-magnifying-glass" style="font-size: 2.2em; color: var(--primary-color); margin-bottom: 12px;"></i>
+                <p style="font-size: 11pt; font-weight: bold; color: var(--muted-color); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;">Step 3</p>
+                <p class="text-lg" style="font-weight: bold; margin-bottom: 8px;">Spot the Patterns</p>
+                <p style="font-size: 13pt; color: var(--muted-color);">Notice where AI consistently slips — register, pronouns, tone.</p>
+              </div>
+
+              <div style="padding: 0 10px; text-align: center;">
+                <i class="fa-solid fa-arrow-right" style="font-size: 20pt; color: var(--line-color);"></i>
+              </div>
+
+              <div style="background: #fff; padding: 25px 15px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.06); text-align: center; border-top: 4px solid var(--secondary-color);">
+                <i class="fa-solid fa-ban" style="font-size: 2.2em; color: var(--secondary-color); margin-bottom: 12px;"></i>
+                <p style="font-size: 11pt; font-weight: bold; color: var(--muted-color); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;">Step 4</p>
+                <p class="text-lg" style="font-weight: bold; margin-bottom: 8px;">Forbid &amp; Teach</p>
+                <p style="font-size: 13pt; color: var(--muted-color);">Encode the rules into context — so the AI never repeats the mistake.</p>
+              </div>
+
+            </div>
+
+            <div style="margin-top: 25px; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: #fff; padding: 18px 30px; border-radius: var(--box-radius); display: flex; align-items: center; gap: 20px;">
+              <i class="fa-solid fa-rotate" style="font-size: 1.8em; flex-shrink: 0;"></i>
+              <p class="text-lg" style="color: #fff; margin: 0;">Go back to Step 2 — and repeat. Every iteration, the harness knows more and so do you.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="slide-4-8">
+          <h2>Examples of Agents</h2>
+          <div class="content">
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; margin-bottom: 50px;">
+              <div style="background: #fff; padding: 30px 20px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; border-bottom: 4px solid var(--primary-color);">
+                <i class="fa-brands fa-github text-3xl" style="color: var(--primary-color); margin-bottom: 20px;"></i>
+                <p class="text-xl"><strong>GitHub Copilot</strong></p>
+              </div>
+              <div style="background: #fff; padding: 30px 20px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; border-bottom: 4px solid var(--secondary-color);">
+                <i class="fa-solid fa-code text-3xl" style="color: var(--secondary-color); margin-bottom: 20px;"></i>
+                <p class="text-xl"><strong>OpenCode</strong></p>
+              </div>
+              <div style="background: #fff; padding: 30px 20px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; border-bottom: 4px solid var(--primary-color);">
+                <i class="fa-brands fa-claude text-3xl" style="color: var(--primary-color); margin-bottom: 20px;"></i>
+                <p class="text-xl"><strong>Claude Code</strong></p>
+              </div>
+              <div style="background: #fff; padding: 30px 20px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; border-bottom: 4px solid var(--secondary-color);">
+                <i class="fa-brands fa-openai text-3xl" style="color: var(--secondary-color); margin-bottom: 20px;"></i>
+                <p class="text-xl"><strong>Codex</strong></p>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 30px; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; padding: 40px 50px; border-radius: var(--box-radius); box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+              <div style="flex-shrink: 0; background: rgba(255,255,255,0.25); width: 100px; height: 100px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);">
+                <i class="fa-solid fa-rocket" style="font-size: 3em; color: white;"></i>
+              </div>
+              <div>
+                <p class="text-2xl" style="margin-bottom: 10px; color: white; font-weight: bold;">Today, we are using Antigravity.</p>
+                <p class="text-xl" style="opacity: 0.95; color: white;">Antigravity is precisely this kind of Agent, working autonomously with us right now to build this presentation.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="slide-5">
+        <h2>We are not going to solve "Translation" today!</h2>
+        <div class="content">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; height: 100%;">
+
+            <div style="background: #fff; padding: 30px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 4px solid var(--primary-color);">
+              <p class="text-xl font-bold" style="color: var(--primary-color); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-xmark"></i> What NOT to Expect
+              </p>
+              <ul class="text-lg no-bullet" style="display: flex; flex-direction: column; gap: 15px; list-style: none; padding: 0;">
+                <li style="display: flex; gap: 12px; align-items: flex-start;">
+                  <i class="fa-solid fa-circle-xmark" style="color: var(--primary-color); margin-top: 3px; flex-shrink: 0;"></i>
+                  <span>This is not going to magically increase the quality of LLMs.</span>
+                </li>
+                <li style="display: flex; gap: 12px; align-items: flex-start; padding-left: 0;">
+                  <i class="fa-solid fa-circle-xmark" style="color: var(--primary-color); margin-top: 3px; flex-shrink: 0;"></i>
+                  <span>This is not going to make you a drammatically better translator tomorrow.</span>
+                </li>
+                <li style="display: flex; gap: 12px; align-items: flex-start; padding-left: 0;">
+                  <i class="fa-solid fa-circle-xmark" style="color: var(--primary-color); margin-top: 3px; flex-shrink: 0;"></i>
+                  <span>The prompts I use may not be useful in your project.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div style="background: #fff; padding: 30px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 4px solid var(--secondary-color);">
+              <p class="text-xl font-bold" style="color: var(--secondary-color); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-check"></i> What to Expect
+              </p>
+              <ul class="text-lg no-bullet" style="display: flex; flex-direction: column; gap: 15px; list-style: none; padding: 0;">
+                <li style="display: flex; gap: 12px; align-items: flex-start;">
+                  <i class="fa-solid fa-circle-check" style="color: var(--secondary-color); margin-top: 3px; flex-shrink: 0;"></i>
+                  <span>You will learn how to build the context and set up the agents.</span>
+                </li>
+                <li style="display: flex; gap: 12px; align-items: flex-start; padding-left: 0;">
+                  <i class="fa-solid fa-circle-check" style="color: var(--secondary-color); margin-top: 3px; flex-shrink: 0;"></i>
+                  <span>The translations from AI are going to <em>gradually</em> take shape as you build.</span>
+                </li>
+                <li style="display: flex; gap: 12px; align-items: flex-start; padding-left: 0;">
+                  <i class="fa-solid fa-circle-check" style="color: var(--secondary-color); margin-top: 3px; flex-shrink: 0;"></i>
+                  <span>You will leave with a clear sense of when agents belong in your workflow — and exactly how to bring them in.</span>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <section id="slide-6-1" class="section-divider" data-state="is-section-divider">
+          <h1>Demo</h1>
+          <p>A passage from "Low Land"</p>
+        </section>
+        <section id="slide-6-2">
+          <h2>Why This Text?</h2>
+          <div class="content">
+            <div style="display: flex; flex-direction: column; gap: 25px; justify-content: center; height: 100%;">
+              <div style="background: #fff; padding: 25px 35px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; align-items: center; gap: 20px;">
+                <i class="fa-solid fa-map-location-dot" style="font-size: 2em; color: var(--primary-color); flex-shrink: 0;"></i>
+                <p class="text-xl" style="margin: 0;">Context is set in <strong>Bengal</strong></p>
+              </div>
+              <div style="background: #fff; padding: 25px 35px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; align-items: center; gap: 20px;">
+                <i class="fa-solid fa-pen-nib" style="font-size: 2em; color: var(--secondary-color); flex-shrink: 0;"></i>
+                <p class="text-xl" style="margin: 0;">Author <i>Jhumpa Lahiri</i> wrote the book in <strong>English</strong></p>
+              </div>
+              <div style="background: #fff; padding: 25px 35px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; align-items: center; gap: 20px;">
+                <i class="fa-solid fa-book" style="font-size: 2em; color: var(--text-color); flex-shrink: 0;"></i>
+                <p class="text-xl" style="margin: 0;">Expert human translation available through <strong>Ananda Publishers</strong></p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section>
+        <section id="slide-7-1" class="section-divider" data-state="is-section-divider">
+          <h1>Agent Workspace</h1>
+          <!-- <p>A bare minimum walkthrough of Antigravity</p> -->
+        </section>
+
+        <section id="slide-7-2">
+          <h2>Getting Oriented</h2>
+          <div class="content">
+            <div style="display: flex; flex-direction: column; gap: 25px; justify-content: center; height: 100%;">
+              <div style="background: #fff; padding: 25px 35px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; align-items: center; gap: 25px;">
+                <i class="fa-solid fa-folder-open" style="font-size: 2em; color: var(--primary-color); flex-shrink: 0;"></i>
+                <p class="text-xl" style="margin: 0;">Open <strong>Antigravity</strong>, then open your project folder — this is the workspace the agent will see and act within.</p>
+              </div>
+              <div style="background: #fff; padding: 25px 35px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; align-items: center; gap: 25px;">
+                <i class="fa-solid fa-sitemap" style="font-size: 2em; color: var(--secondary-color); flex-shrink: 0;"></i>
+                <p class="text-xl" style="margin: 0;">On the <strong>left</strong> you'll find the file tree — every document, folder, and resource the agent can read and write.</p>
+              </div>
+              <div style="background: #fff; padding: 25px 35px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; align-items: center; gap: 25px;">
+                <i class="fa-solid fa-comments" style="font-size: 2em; color: var(--text-color); flex-shrink: 0;"></i>
+                <p class="text-xl" style="margin: 0;">On the <strong>right</strong> is the chat window — your direct line to the AI. Everything begins with a conversation here.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="slide-7-3">
+          <h2>Directory Structure</h2>
+          <div class="content">
+<div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px; height: 100%; align-items: center;">
+
+              <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div style="background: #fff; padding: 20px 25px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-left: 4px solid var(--primary-color);">
+                  <p class="text-lg" style="margin: 0;">We start <strong>small</strong> — a single file, <code>translation.md</code>, to hold all our translations.</p>
+                </div>
+                <div style="background: #fff; padding: 20px 25px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-left: 4px solid var(--secondary-color);">
+                  <p class="text-lg" style="margin: 0;">As the work grows, so does the workspace — we'll add files and folders to build up the <strong>context and harness</strong> around it.</p>
+                </div>
+                <div style="background: #fff; padding: 20px 25px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-left: 4px solid var(--text-color);">
+                  <p class="text-lg" style="margin: 0;">The directory itself becomes a living record of your decisions, rules, and refinements.</p>
+                </div>
+              </div>
+
+              <div style="background: #2C2C2C; color: #F4F1DE; padding: 35px 40px; border-radius: var(--box-radius); font-family: monospace; font-size: 18pt; line-height: 2;">
+                <span style="color: #75715e;">📁 my-project/</span><br>
+                <span style="color: #a6e22e; padding-left: 30px;">📄 translation.md</span><br>
+                <!-- <span style="color: #75715e; padding-left: 30px; font-size: 14pt;">← start here</span><br> -->
+                <!-- <span style="display: block; padding-left: 30px; color: #75715e; font-size: 14pt; line-height: 1.4; margin-top: 10px;">← start here</span> -->
+                <!-- <br> -->
+                <span style="color: #75715e; padding-left: 30px; font-size: 14pt;">📄 AGENTS.md &nbsp;&nbsp;&nbsp;&nbsp;← coming soon</span><br>
+                <span style="color: #75715e; padding-left: 30px; font-size: 14pt;">📁 .agents/skills/ &nbsp;&nbsp;&nbsp;&nbsp;← coming soon</span><br>
+                <!-- <span style="color: #75715e; padding-left: 30px; font-size: 14pt;">📁 rules/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← coming soon</span> -->
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <section id="slide-7-4">
+          <h2><code>AGENTS.md</code> — The Rulebook</h2>
+          <div class="content" style="display: flex; flex-direction: column; justify-content: center; height: 100%;">
+
+            <p class="text-xl text-center" style="margin-bottom: 35px; color: var(--muted-color);">The first file the AI reads — it sets the theme/tone for every translation in your workspace.</p>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px;">
+              <div style="background: #fff; padding: 30px 25px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; border-bottom: 4px solid var(--primary-color);">
+                <i class="fa-solid fa-compass-drafting" style="font-size: 2.5em; color: var(--primary-color); margin-bottom: 18px;"></i>
+                <p class="text-lg" style="font-weight: bold; margin-bottom: 10px;">Set the Direction</p>
+                <p style="font-size: 13pt; color: var(--muted-color);">Define the tone, context, and voice before the AI writes a single word.</p>
+              </div>
+              <div style="background: #fff; padding: 30px 25px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; border-bottom: 4px solid var(--primary-color);">
+                <i class="fa-solid fa-list-check" style="font-size: 2.5em; color: var(--primary-color); margin-bottom: 18px;"></i>
+                <p class="text-lg" style="font-weight: bold; margin-bottom: 10px;">Demand the Good</p>
+                <p style="font-size: 13pt; color: var(--muted-color);">List the behaviours you always want to see — the AI will treat them as non-negotiable.</p>
+              </div>
+              <div style="background: #fff; padding: 30px 25px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; border-bottom: 4px solid var(--secondary-color);">
+                <i class="fa-solid fa-ban" style="font-size: 2.5em; color: var(--secondary-color); margin-bottom: 18px;"></i>
+                <p class="text-lg" style="font-weight: bold; margin-bottom: 10px;">Forbid the Bad</p>
+                <p style="font-size: 13pt; color: var(--muted-color);">Whenever the AI repeats a mistake, add a rule here — and it shouldn't happen again.</p>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <section id="slide-7-5">
+          <h2><code>SKILL.md</code> — Context on Demand</h2>
+          <div class="content" style="display: flex; flex-direction: column; justify-content: center; height: 100%; gap: 25px;">
+
+            <div style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: #fff; padding: 25px 35px; border-radius: var(--box-radius); display: flex; align-items: center; gap: 25px;">
+              <i class="fa-solid fa-bolt" style="font-size: 2.2em; flex-shrink: 0;"></i>
+              <p class="text-xl" style="margin: 0; color: #fff;">Skills are <strong>loaded on demand</strong> — the AI only reads them when the situation calls for it, keeping everything else uncluttered.</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px;">
+              <div style="background: #fff; padding: 28px 25px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; border-bottom: 4px solid var(--primary-color);">
+                <i class="fa-solid fa-map-pin" style="font-size: 2.2em; color: var(--primary-color); margin-bottom: 15px;"></i>
+                <p class="text-lg" style="font-weight: bold; margin-bottom: 8px;">A Specific Setting</p>
+                <p style="font-size: 13pt; color: var(--muted-color);">A cramped village courtroom, a monsoon night, a city train — each environment has its own texture the AI can be briefed on.</p>
+              </div>
+              <div style="background: #fff; padding: 28px 25px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; border-bottom: 4px solid var(--secondary-color);">
+                <i class="fa-solid fa-user-tag" style="font-size: 2.2em; color: var(--secondary-color); margin-bottom: 15px;"></i>
+                <p class="text-lg" style="font-weight: bold; margin-bottom: 8px;">A Side Character</p>
+                <p style="font-size: 13pt; color: var(--muted-color);">A minor character who only appears twice but speaks in dialect — their rules live in a skill, not cluttering the main file.</p>
+              </div>
+              <div style="background: #fff; padding: 28px 25px; border-radius: var(--box-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; border-bottom: 4px solid var(--primary-color);">
+                <i class="fa-solid fa-masks-theater" style="font-size: 2.2em; color: var(--primary-color); margin-bottom: 15px;"></i>
+                <p class="text-lg" style="font-weight: bold; margin-bottom: 8px;">A Narrative Shift</p>
+                <p style="font-size: 13pt; color: var(--muted-color);">A flashback, a dream sequence, or an inner monologue — when the voice changes, so should the way it's translated.</p>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <section id="slide-7-6">
+          <h2><code>AGENTS.md</code> vs. <code>SKILL.md</code></h2>
+          <div class="content" style="display: flex; align-items: center; justify-content: center; height: 100%; overflow: hidden;">
+            <img src="assets/agents_v_skills.png" alt="AGENTS.md vs SKILL.md" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+          </div>
+        </section>
+
+        <section id="slide-7-7">
+          <h2>A Workspace That Grows With You</h2>
+          <div class="content" style="display: flex; align-items: center; justify-content: center; height: 100%; overflow: hidden;">
+            <img src="assets/from-0-to-hero.png" alt="From scratch to mature workspace" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+          </div>
+        </section>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js-plugins@latest/chart/plugin.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0,
+      controls: true,
+      progress: true,
+      slideNumber: false,
+      hash: true,
+      transition: 'slide',
+      center: false,
+      plugins: [ RevealChart ],
+      chart: {
+        defaults: Object.assign({
+          color: 'rgba(0, 0, 0, 0.8)',
+          borderColor: 'rgba(0, 0, 0, 0.8)',
+          devicePixelRatio: 2
+        }, window.location.search.includes('export') ? { animation: false } : {})
+      }
+    });
+  </script>
+</body>
+</html>
